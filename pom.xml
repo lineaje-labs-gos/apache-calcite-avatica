@@ -1,9 +1,8 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.apache.calcite.avatica</groupId>
   <artifactId>avatica-core</artifactId>
-  <version>1.29.0-lineaje-01</version>
+  <version>1.29.0-lineaje-02</version>
   <name>Apache Calcite Avatica</name>
   <description>JDBC driver framework</description>
   <url>https://calcite.apache.org/avatica</url>
@@ -26,9 +25,10 @@
     </mailingList>
   </mailingLists>
   <scm>
-    <connection>scm:git:https://gitbox.apache.org/repos/asf/calcite-avatica.git</connection>
-    <developerConnection>scm:git:https://gitbox.apache.org/repos/asf/calcite-avatica.git</developerConnection>
-    <url>https://github.com/apache/calcite-avatica</url>
+    <connection>scm:git:apache-calcite-avatica</connection>
+    <developerConnection>scm:git:apache-calcite-avatica</developerConnection>
+    <url>apache-calcite-avatica</url>
+    <tag>1.29.0-lineaje-02</tag>
   </scm>
   <issueManagement>
     <system>Jira</system>
@@ -94,4 +94,34 @@
       </dependency>
     </dependencies>
   </dependencyManagement>
+  <contributors>
+    <contributor>
+      <name>Lineaje DepFixer</name>
+      <email>221268890+Lineaje-DepFixer@users.noreply.github.com</email>
+    </contributor>
+  </contributors>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-gpg-plugin</artifactId>
+        <version>3.2.4</version>
+        <executions>
+          <execution>
+            <id>sign-artifacts</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>sign</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <gpgArguments>
+            <arg>--pinentry-mode</arg>
+            <arg>loopback</arg>
+          </gpgArguments>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>
